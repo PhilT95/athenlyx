@@ -39,18 +39,18 @@ Only `web` and `updater` publish a port, and both bind to `127.0.0.1`. Your exis
 - [x] Permission to change the repository settings on GitHub
 
 !!! note
-    The classic Docker builder is deprecated but still works in Docker Engine 29. The updater uses it, because the newer BuildKit builder needs more access to the Docker engine than the proxy allows. See the [updater documentation](https://github.com/PhilT95/athenlyx/blob/main/updater/README.md) for the details.
+    The classic Docker builder is deprecated but still works in Docker Engine 29. The updater uses it, because the newer BuildKit builder needs more access to the Docker engine than the proxy allows. See the [updater documentation](https://github.com/PhilT95/athenlyx/blob/main/docker/updater/README.md) for the details.
 
 ## Files in the repository
 
 | File | Purpose |
 |---|---|
 | `Dockerfile` | Builds the site and defines the `api` and `web` images |
-| `docker/nginx.conf` | nginx configuration inside the `web` container |
+| `docker/web/nginx.conf` | nginx configuration inside the `web` container |
 | `compose.yaml` | Defines the four containers |
 | `.env.example` | Template for your settings |
-| `updater/` | The updater service |
-| `api/` | The content API |
+| `docker/updater/` | The updater service |
+| `docker/api/` | The content API |
 | `scripts/` | Helper scripts for manual update requests |
 | `.github/workflows/deploy.yml` | Sends the update request after a merge |
 
@@ -123,7 +123,7 @@ location / {
 }
 ```
 
-The repository contains a complete example in `deploy/nginx-host.conf`. Reload nginx afterwards:
+The repository contains a complete example in `docker/host/nginx-host.conf`. Reload nginx afterwards:
 
 ```bash
 nginx -t && systemctl reload nginx
@@ -205,6 +205,6 @@ Merges that arrive in quick succession are combined. The updater runs once more 
 
 The repository contains technical documentation for each part:
 
-- [`updater/README.md`](https://github.com/PhilT95/athenlyx/blob/main/updater/README.md) describes the update service in detail.
-- [`api/README.md`](https://github.com/PhilT95/athenlyx/blob/main/api/README.md) describes the content API.
+- [`docker/updater/README.md`](https://github.com/PhilT95/athenlyx/blob/main/docker/updater/README.md) describes the update service in detail.
+- [`docker/api/README.md`](https://github.com/PhilT95/athenlyx/blob/main/docker/api/README.md) describes the content API.
 - [`.github/workflows/README.md`](https://github.com/PhilT95/athenlyx/blob/main/.github/workflows/README.md) describes the pipeline and the GitHub settings.

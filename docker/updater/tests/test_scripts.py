@@ -16,7 +16,7 @@ import uvicorn
 import main
 from auth import Verifier
 
-SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
+SCRIPTS = Path(__file__).resolve().parents[3] / "scripts"
 SECRET = main.cfg.update_secret
 
 pytestmark = pytest.mark.skipif(

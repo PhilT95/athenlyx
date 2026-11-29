@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.1.0]
+
+### Changed
+
+- Reorganised the repository root:
+    - Moved the container setup into `docker/`: `api/` → `docker/api/`, `updater/` → `docker/updater/`, `docker/nginx.conf` → `docker/web/nginx.conf` and `deploy/nginx-host.conf` → `docker/host/nginx-host.conf`
+    - Moved the theme files into `theme/`: `includes/` → `theme/includes/` and `overrides/` → `theme/overrides/`
+    - Moved `WORKFLOW.md` to `.github/CONTRIBUTING.md`
+- Updated all paths in `Dockerfile`, `docker/updater/Dockerfile`, `compose.yaml`, `zensical.toml`, `.dockerignore`, the `docker.yml` workflow, the updater tests and the documentation
+
+### Removed
+
+- Removed `REQUIREMENTS.md`. Its content is now part of `README.md`.
+
 ## [2.0.2]
 
 ### Changed

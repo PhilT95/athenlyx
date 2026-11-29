@@ -62,8 +62,8 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install -r updater/requirements-dev.txt
+        run: pip install -r docker/updater/requirements-dev.txt
 
       - name: Run tests
-        working-directory: updater
+        working-directory: docker/updater
         run: python -m pytest -q

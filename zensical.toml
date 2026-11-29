@@ -7,7 +7,7 @@ copyright = "&copy; 2026 Phil Trommer"
 docs_dir = "docs"
 use_directory_urls = false
 extra_css = ["stylesheets/extra.css"]
-watch = ["includes","overrides"]
+watch = ["theme"]
 
 
 nav = [
@@ -130,7 +130,7 @@ nav = [
 
 
 [project.theme]
-custom_dir = "overrides"
+custom_dir = "theme/overrides"
 logo = "assets/icon_round.png"
 favicon = "assets/icon_round.png"
 language = "en"
@@ -243,7 +243,7 @@ linenums = true
 pygments_lang_class = true
 [project.markdown_extensions.pymdownx.inlinehilite]
 [project.markdown_extensions.pymdownx.snippets]
-auto_append = ["includes/abbreviations.md"]
+auto_append = ["theme/includes/abbreviations.md"]
 
 
 # Markdown Extension for tables

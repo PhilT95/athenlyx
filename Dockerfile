@@ -15,8 +15,7 @@ RUN apt-get update \
 COPY .git ./.git
 COPY zensical.toml ./
 COPY docs ./docs
-COPY includes ./includes
-COPY overrides ./overrides
+COPY theme ./theme
 COPY scripts/ultralytics.py ./scripts/ultralytics.py
 
 RUN zensical build --strict \
@@ -29,10 +28,10 @@ RUN zensical build --strict \
 FROM python:3.12-slim AS api
 WORKDIR /app
 
-COPY api/requirements.txt ./
+COPY docker/api/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY api/main.py api/search.py ./
+COPY docker/api/main.py docker/api/search.py ./
 COPY --from=site-build /src/site /www
 
 ENV SITE_DIR=/www
@@ -51,7 +50,7 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 # ---------------------------------------------------------------------------
 FROM nginx:1-alpine AS web
 
-COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY docker/web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=site-build /src/site /usr/share/nginx/html
 
 EXPOSE 80

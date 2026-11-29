@@ -1,6 +1,6 @@
 # Updater: fetches the repository, builds the images and recreates the site
 # containers through a restricted Docker socket proxy.
-# Build context is the repository root: docker build -f updater/Dockerfile .
+# Build context is the repository root: docker build -f docker/updater/Dockerfile .
 FROM docker:29-cli AS docker-cli
 
 FROM python:3.12-slim
@@ -14,10 +14,10 @@ RUN apt-get update \
 COPY --from=docker-cli /usr/local/bin/docker /usr/local/bin/docker
 COPY --from=docker-cli /usr/local/libexec/docker/cli-plugins/docker-compose /usr/local/libexec/docker/cli-plugins/docker-compose
 
-COPY updater/requirements.txt ./
+COPY docker/updater/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY updater/*.py ./
+COPY docker/updater/*.py ./
 
 RUN useradd --system --uid 10001 --no-create-home updater \
  && mkdir -p /state /work && chown updater /state /work
