@@ -1,0 +1,3 @@
+# Code Server
+
+The **Code Server** is the official way to use **VS Code** inside a webbrowser. Instead of being bound to your development machine which has all your settings, integrations and logins you need to work, test and push code you can setup a server that you can access from anywhere using just a webbrowser. Its open-source, can be deployed quickly and you still have access to all extensions VC Code offers.

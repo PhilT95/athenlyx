@@ -1,6 +1,6 @@
 # AlmaLinux 10 Hetzner private networking fix
 
-AlmaLinux 10 VMs on Hetzner Cloud that only have private network interfaces lose their outbound connection after every reboot. You can still connect to the VM from inside the private network, but the VM itself can't reach any other device in the network or the internet. This can make services like a web server fail and users can't connect to these services after a reboot.
+AlmaLinux 10 VMs on Hetzner Cloud that only have private network interfaces lose their outbound connection after every reboot. You can still connect to the VM from inside the private network, but the VM itself can't reach any other device inside the network or the internet. This can make services like a web server fail and users can't connect to these services after a reboot.
 
 This guide explains the cause and shows how to fix it permanently, so that the system boots back up with a working connection after every reboot.
 
@@ -17,7 +17,7 @@ This guide explains the cause and shows how to fix it permanently, so that the s
 
 ## Symptoms
 
-After a reboot the VM has its private IP address, but no default route. Running these two commands brings the connection back until the next reboot:
+After a reboot the VM gets a private IP address, but no default route. Running these two commands brings the connection back until the next reboot:
 
 ```bash
 nmcli device set eth0 managed yes
@@ -35,7 +35,7 @@ The VM image includes Hetzner's `hc-utils` package. It ships the `udev` rule `/u
 
 The `hc-net-ifup` service assigns the IP address, which is why inbound connections still work. It doesn't set a default route, though. Hetzner's private network DHCP doesn't provide a default gateway either, so the VM has no route for outbound traffic.
 
-## Check whether a VM is affected
+### Check for the symptoms
 
 Run the following commands on the VM:
 
