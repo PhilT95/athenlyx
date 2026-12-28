@@ -357,7 +357,7 @@ The new container loads the new index at startup. There is no reload endpoint.
 - **No user-supplied file paths.** `get_page()` looks up a key in a dictionary
   and never touches the filesystem, so there is no path traversal.
 - **CORS.** The headers `Access-Control-Allow-Origin: *` etc. are set by
-  `docker/nginx.conf`, not by the API itself. Browser-based clients on other
+  `docker/web/nginx.conf`, not by the API itself. Browser-based clients on other
   origins are allowed to call it.
 - **Content is public already.** The API only exposes text that is on the website.
 - **Abuse protection** (rate limiting) is not part of the API. Apply it in the
@@ -376,10 +376,10 @@ Without Docker, against a locally built site:
 
 ```bash
 zensical build                       # creates ./site/search.json
-cd api
+cd docker/api
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-SITE_DIR=../site uvicorn main:app --port 8000
+SITE_DIR=../../site uvicorn main:app --port 8000
 curl 'http://127.0.0.1:8000/api/v1/health'
 ```
 

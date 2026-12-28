@@ -21,7 +21,7 @@ deploy the website automatically after a merge**.
 | Goal | How it is achieved |
 |---|---|
 | Nothing reaches production unless the checks pass | **Branch protection** on `main`: changes must come through a pull request and all required checks must be green. |
-| A merge deploys the site without manual steps | The **Deploy** workflow runs on every push to `main` and asks the [updater](../../updater/README.md) on the server to update. |
+| A merge deploys the site without manual steps | The **Deploy** workflow runs on every push to `main` and asks the [updater](../../docker/updater/README.md) on the server to update. |
 | A failed deployment is visible | The Deploy workflow **waits for the result** and fails if the update failed. |
 | No dependency on a container registry | The server builds the images itself from the Git repository. The workflows never build or push production images. |
 
@@ -77,7 +77,7 @@ The `images` job:
 4. Starts the `web` image and checks that `index.html` is served and an unknown page gives `404`.
 5. Prints the container logs if something failed.
 
-The `updater-tests` job installs `updater/requirements-dev.txt` and runs
+The `updater-tests` job installs `docker/updater/requirements-dev.txt` and runs
 `pytest`. These tests include end-to-end tests of the two helper scripts
 against a real instance of the updater application.
 
@@ -170,7 +170,7 @@ You need to do these once. They are repository settings, not files.
 
 ### 1. Server: updater reachable
 
-The updater must be running (see [`updater/README.md`](../../updater/README.md))
+The updater must be running (see [`docker/updater/README.md`](../../docker/updater/README.md))
 and the host nginx must route `/hooks/` to it, so
 `https://athenlyx.com/hooks/update` reaches the updater. The WAF must not block
 or challenge `POST /hooks/*` requests from GitHub's runners.
@@ -223,7 +223,7 @@ EOF
 ```
 
 `"strict": false` means a branch does not have to be up to date with `main`
-before merging. This fits the merge-commit workflow in `WORKFLOW.md`. Set it to
+before merging. This fits the merge-commit workflow in [`CONTRIBUTING.md`](../CONTRIBUTING.md). Set it to
 `true` for stricter behavior.
 
 ### 4. Check the result
@@ -243,9 +243,9 @@ Both are in [`scripts/`](../../scripts) and also usable by hand. They need
 | `wait-for-update.sh <base-url> <since-epoch> [timeout]` | Polls the status until the update finished. Exit codes 0/1/2 as in the table above. `POLL_INTERVAL` (seconds, default 15) can be overridden. |
 
 The signature format is described in
-[`updater/README.md`](../../updater/README.md#authentication). The scripts and
+[`docker/updater/README.md`](../../docker/updater/README.md#authentication). The scripts and
 the updater are tested against each other in
-`updater/tests/test_scripts.py`.
+`docker/updater/tests/test_scripts.py`.
 
 ## Operating the pipeline
 

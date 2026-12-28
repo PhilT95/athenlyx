@@ -39,7 +39,7 @@ services:
   updater:
     build:
       context: .
-      dockerfile: updater/Dockerfile
+      dockerfile: docker/updater/Dockerfile
     image: athenlyx-updater:local
     restart: unless-stopped
     depends_on:

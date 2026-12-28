@@ -12,6 +12,7 @@ This page keeps track of recently published files and guides.
 -   :material-calendar-month: __2026__
 
     ---
+    - **2026-11-29** - Updated the file paths in the Zensical Docker deployment guide for the new repository layout
     - **2026-11-28** - Added Cloud providers, Hetzner and AlmaLinux 10 private networking fix for Hetzner
     - **2026-11-21** - Added Plausible documentation
     - **2026-10-09** - Moved the website to Docker with automatic updates after a merge and added the deployment guide

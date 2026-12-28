@@ -66,7 +66,7 @@ Related files outside this directory:
 - `scripts/update-request.sh`: sends one signed request (manual trigger or status check).
 - `scripts/wait-for-update.sh`: waits until an update has finished and reports the result.
 - `.github/workflows/deploy.yml`: the GitHub workflow that triggers the updater after a merge.
-  See [`.github/workflows/README.md`](../.github/workflows/README.md).
+  See [`.github/workflows/README.md`](../../.github/workflows/README.md).
 
 ## Architecture and security model
 
@@ -503,7 +503,7 @@ location /hooks/ {
 
 ### Updating the updater itself
 
-The updater never replaces itself. After changing code in `updater/`:
+The updater never replaces itself. After changing code in `docker/updater/`:
 
 ```bash
 docker compose up -d --build updater
@@ -542,7 +542,7 @@ The updater's recorded state is then out of sync until its next successful updat
 ## Testing
 
 ```bash
-cd updater
+cd docker/updater
 pip install -r requirements-dev.txt
 python -m pytest -q
 ```
