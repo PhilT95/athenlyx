@@ -4,8 +4,8 @@ if __name__ == "__main__":
     postprocess_site(
         site_dir="site",
         docs_dir="docs",
-        site_url="https://athenlyx.com",
-        default_image="https://athenlyx.com/assets/icon_round.png",
+        site_url="https://wiki.athenlyx.com",
+        default_image="https://wiki.athenlyx.com/assets/icon_round.png",
         default_author="41484279+PhilT95@users.noreply.github.com",
         add_desc=True,
         add_image=True,

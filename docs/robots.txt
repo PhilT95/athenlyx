@@ -16,4 +16,4 @@ User-agent: DuckDuckBot
 Disallow:
 User-agent: *
 Disallow: /
-Sitemap: https://athenlyx.com/sitemap.xml
+Sitemap: https://wiki.athenlyx.com/sitemap.xml

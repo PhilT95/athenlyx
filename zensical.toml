@@ -1,6 +1,6 @@
 [project]
-site_name = "athenlyx.com"
-site_url = "https://athenlyx.com"
+site_name = "wiki.athenlyx.com"
+site_url = "https://wiki.athenlyx.com"
 site_author = "Phil Trommer"
 repo_url = "https://github.com/PhilT95/athenlyx"
 copyright = "&copy; 2026 Phil Trommer"
