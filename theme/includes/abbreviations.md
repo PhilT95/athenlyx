@@ -65,3 +65,6 @@
 *[PoP]: Point of Presence
 *[GDPR]: General Data Protection Regulation 
 *[CE]: Community Edition
+*[GCP]: Google Cloud Platform
+*[AWS]: Amazon Web Services
+*[VPN]: Virtual Private Network
